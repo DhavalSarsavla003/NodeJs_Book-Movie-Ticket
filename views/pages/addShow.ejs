@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Show | Cinema Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <nav class="navbar fixed-top">
+        <div class="container">
+            <a class="navbar-brand brand-logo" href="/admin">AdminPanel<span
+                    style="color:var(--accent-blue)">.</span></a>
+
+            <div class="d-flex align-items-center gap-4">
+                <button class="btn-minimal" onclick="location.href='/admin'"><i class="bi bi-box-arrow-in-left"></i>
+                    Back</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5 mt-5">
+        <h3 class="section-title mb-4">Schedule New Show</h3>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <div class="p-5 bg-white rounded-4 shadow-sm">
+                    <form action="/add-show" method="POST">
+
+                        <div class="mb-4">
+                            <label class="form-label text-secondary small fw-bold">SELECT MOVIE</label>
+                            <% if (typeof selectedMovieId !=='undefined' && selectedMovieId) { %>
+                                <% const selectedMovie=movies.find(m=> m._id.toString() === selectedMovieId); %>
+                                    <input type="hidden" name="movieId" value="<%= selectedMovieId %>">
+                                    <input type="text" class="form-control form-control-lg bg-light border-0"
+                                        value="<%= selectedMovie ? selectedMovie.title : 'Selected Movie' %>" readonly>
+                                    <% } else { %>
+                                        <select name="movieId" class="form-select form-select-lg bg-light border-0"
+                                            required>
+                                            <option value="" selected disabled>Choose movie...</option>
+                                            <% if(movies && movies.length> 0) { %>
+                                                <% movies.forEach(movie=> { %>
+                                                    <option value="<%= movie._id %>">
+                                                        <%= movie.title %>
+                                                    </option>
+                                                    <% }) %>
+                                                        <% } %>
+                                        </select>
+                                        <% } %>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label text-secondary small fw-bold">SELECT THEATER</label>
+                            <select name="theaterId" class="form-select form-select-lg bg-light border-0" required>
+                                <option value="" selected disabled>Choose theater...</option>
+                                <% if(theaters && theaters.length> 0) { %>
+                                    <% theaters.forEach(theater=> { %>
+                                        <option value="<%= theater._id %>">
+                                            <%= theater.name %> (<%= theater.location %>)
+                                        </option>
+                                        <% }) %>
+                                            <% } %>
+                            </select>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label text-secondary small fw-bold">DATE</label>
+                                <input type="date" name="date" class="form-control bg-light border-0" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-secondary small fw-bold">TIME</label>
+                                <input type="time" name="time" class="form-control bg-light border-0" required>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-12">
+                                <label class="form-label text-secondary small fw-bold">SCREEN</label>
+                                <select name="screen" class="form-select form-select-lg bg-light border-0" required>
+                                    <option value="" selected disabled>Choose screen...</option>
+                                    <% if(screens && screens.length> 0) { %>
+                                        <% screens.forEach(screen=> { %>
+                                            <option value="<%= screen.name%>">
+                                                <%= screen.name %>
+                                            </option>
+                                            <% }) %>
+                                                <% } %>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="d-grid mt-5">
+                            <button type="submit" class="btn-minimal py-3 btn-lg rounded-pill fw-bold">
+                                <i class="bi bi-calendar-check me-2"></i> Schedule Show
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

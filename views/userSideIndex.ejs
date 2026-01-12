@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Ticket Booking</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <nav class="navbar fixed-top">
+        <div class="container">
+            <a class="navbar-brand brand-logo" href="#">cinema<span style="color:var(--accent-blue)">.</span></a>
+            <div class="d-none d-md-flex align-items-center">
+                <a class="nav-link active" href="/">Movies</a>
+                <a class="nav-link" href="#">Cinemas</a>
+                <a class="nav-link" href="#">Offers</a>
+            </div>
+
+            <div class="d-flex align-items-center gap-4">
+                <i class="fas fa-search text-secondary" style="cursor:pointer"></i>
+                <% if(user.role=="admin" ){%>
+                    <button class="btn-minimal" onclick="location.href='/admin'">Admin <i
+                            class="bi bi-person-fill-gear"></i></button>
+                    <%}else{%>
+                        <button class="btn-minimal" onclick="location.href='/logout'">Logout <i
+                                class="bi bi-box-arrow-left"></i></button>
+                        <%}%>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container hero-wrapper">
+        <div id="mainCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <div class="hero-card">
+                        <img src="https://image.tmdb.org/t/p/original/r2J02Z2OpNTctfOSN1Ydgii51I3.jpg" class="hero-img"
+                            alt="Hero">
+                        <div class="hero-content">
+                            <span class="badge bg-white text-dark mb-3 px-3 py-2 rounded-pill">PREMIERE</span>
+                            <h1 class="display-3 fw-bold mb-2">Guardians of the Galaxy.</h1>
+                            <p class="lead opacity-75">Embark on a final mission to protect the universe.</p>
+                            <button class="btn btn-light rounded-pill px-4 py-2 fw-bold mt-2" data-bs-toggle="modal"
+                                data-bs-target="#bookingModal">Book Tickets</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="hero-card">
+                        <img src="https://image.tmdb.org/t/p/original/tmU7GeKVybMWFButWEGl2M4GeiP.jpg" class="hero-img"
+                            alt="Hero">
+                        <div class="hero-content">
+                            <h1 class="display-3 fw-bold mb-2">The Godfather.</h1>
+                            <p class="lead opacity-75">50th Anniversary Re-release in IMAX.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Content Grid -->
+    <div class="container py-5">
+        <h3 class="section-title">Now Showing</h3>
+
+        <div class="row g-5">
+            <% allMovie.forEach(movie=> { %>
+                <div class="col-md-3 col-6">
+                    <a href="/userMovie/<%= movie.id %>" class="text-decoration-none text-dark">
+                        <div class="movie-card-minimal">
+                            <div class="card-poster">
+                                <img src="<%= movie.img %>" alt="<%= movie.title %>">
+                            </div>
+                            <div class="movie-meta">
+                                <h6>
+                                    <%= movie.title %>
+                                </h6>
+                                <span>
+                                    <%= movie.genre %>
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <% }) %>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mt-5 mb-4">
+            <h3 class="section-title mb-0">Coming Soon</h3>
+            <a href="#" class="text-decoration-none fw-bold" style="color:var(--accent-blue)">View All</a>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="p-4 bg-white rounded-4 shadow-sm h-100 d-flex align-items-center gap-4">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSc7iphoqAlTwDGliMRpnueOzwvr-kOn4GBg&s"
+                        class="rounded-3 shadow-sm" style="width:100px">
+                    <div>
+                        <h5>Dune: Part Two</h5>
+                        <p class="text-secondary small mb-2">Nov 2023</p>
+                        <button class="btn btn-sm btn-outline-dark rounded-pill px-3">Notify Me</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="p-4 bg-white rounded-4 shadow-sm h-100 d-flex align-items-center gap-4">
+                    <img src="https://m.media-amazon.com/images/M/MV5BMDlkMmM1YjItOGI5Ny00MDVmLTg2ZjYtMmVlZmQxZTIyZWYzXkEyXkFqcGc@._V1_.jpg"
+                        class="rounded-3 shadow-sm" style="width:100px">
+                    <div>
+                        <h5>Blue Beetle</h5>
+                        <p class="text-secondary small mb-2">Aug 2023</p>
+                        <button class="btn btn-sm btn-outline-dark rounded-pill px-3">Notify Me</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Minimal Modal -->
+    <div class="modal fade" id="bookingModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="fw-bold">Select Seats</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div class="screen-indicator"></div>
+
+                    <div class="d-flex flex-column gap-3 mb-4 align-items-center">
+                        <% for(let r=0; r<4; r++) { %> <!-- 0 1 2 3 4 -->
+                            <div class="d-flex gap-3">
+                                <% for(let s=0; s<6; s++) { %> <!-- 0 1 2 3 4 5 -->
+                                    <div class="seat-minimal"></div>
+                                    <% } %>
+                            </div>
+                            <% } %>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-between">
+                    <div>
+                        <small class="text-secondary d-block">Total to pay</small>
+                        <span class="price-tag">$24.00</span>
+                    </div>
+                    <button class="btn-primary-soft">Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.querySelectorAll('.seat-minimal').forEach(seat => {
+            seat.addEventListener('click', () => {
+                seat.classList.toggle('selected');
+            });
+        });
+    </script>
+</body>
+
+</html>
